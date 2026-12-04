@@ -17,6 +17,7 @@
 /// assert_eq(btoi(b"+".to_array()), Err(Empty))
 /// assert_eq(btou_radix(b"ff".to_array(), 10), Err(InvalidDigit))
 /// ```
+#derive(Eq, Debug)
 pub enum ParseIntegerError {
   /// Cannot parse integer without digits.
   Empty
@@ -26,7 +27,7 @@ pub enum ParseIntegerError {
   PosOverflow
   /// Integer too small to fit in target type.
   NegOverflow
-} derive(Eq, Debug)
+}
 
 ///|
 pub extend ParseIntegerError with Eq::{not_equal, equal}
