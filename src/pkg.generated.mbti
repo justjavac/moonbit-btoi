@@ -6,39 +6,40 @@ import {
 }
 
 // Values
-pub fn btoi(Array[Byte]) -> Result[Int, ParseIntegerError]
+pub fn btoi(Array[Byte]) -> Result[Int32, ParseIntegerError]
 
-pub fn btoi_from_string(String) -> Result[Int, ParseIntegerError]
+pub fn btoi_from_string(String) -> Result[Int32, ParseIntegerError]
 
-pub fn btoi_radix(Array[Byte], Int) -> Result[Int, ParseIntegerError]
+pub fn btoi_radix(Array[Byte], Int32) -> Result[Int32, ParseIntegerError]
 
-pub fn btoi_radix_from_string(String, Int) -> Result[Int, ParseIntegerError]
+pub fn btoi_radix_from_string(String, Int32) -> Result[Int32, ParseIntegerError]
 
-pub fn btoi_saturating(Array[Byte]) -> Result[Int, ParseIntegerError]
+pub fn btoi_saturating(Array[Byte]) -> Result[Int32, ParseIntegerError]
 
-pub fn btoi_saturating_radix(Array[Byte], Int) -> Result[Int, ParseIntegerError]
+pub fn btoi_saturating_radix(Array[Byte], Int32) -> Result[Int32, ParseIntegerError]
 
-pub fn btou(Array[Byte]) -> Result[UInt, ParseIntegerError]
+pub fn btou(Array[Byte]) -> Result[UInt32, ParseIntegerError]
 
-pub fn btou_from_string(String) -> Result[UInt, ParseIntegerError]
+pub fn btou_from_string(String) -> Result[UInt32, ParseIntegerError]
 
-pub fn btou_radix(Array[Byte], Int) -> Result[UInt, ParseIntegerError]
+pub fn btou_radix(Array[Byte], Int32) -> Result[UInt32, ParseIntegerError]
 
-pub fn btou_radix_from_string(String, Int) -> Result[UInt, ParseIntegerError]
+pub fn btou_radix_from_string(String, Int32) -> Result[UInt32, ParseIntegerError]
 
-pub fn btou_saturating(Array[Byte]) -> Result[UInt, ParseIntegerError]
+pub fn btou_saturating(Array[Byte]) -> Result[UInt32, ParseIntegerError]
 
-pub fn btou_saturating_radix(Array[Byte], Int) -> Result[UInt, ParseIntegerError]
+pub fn btou_saturating_radix(Array[Byte], Int32) -> Result[UInt32, ParseIntegerError]
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub enum ParseIntegerError {
   Empty
   InvalidDigit
   PosOverflow
   NegOverflow
-} derive(Eq, @debug.Debug)
+}
 pub fn ParseIntegerError::equal(Self, Self) -> Bool
 pub fn ParseIntegerError::not_equal(Self, Self) -> Bool
 pub fn ParseIntegerError::to_repr(Self) -> @debug.Repr
