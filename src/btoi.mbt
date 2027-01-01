@@ -232,6 +232,9 @@ pub fn btoi(bytes : Array[Byte]) -> Result[Int32, ParseIntegerError] {
 /// Empty input and invalid digits still return an error. Only arithmetic
 /// overflow changes behavior compared with `btou_radix`.
 ///
+/// Overflow saturation never hides an invalid digit later in the input: the
+/// whole byte slice is validated before returning `Ok(UInt32::max_value())`.
+///
 /// # Panics
 ///
 /// Panics when `radix` is outside `2..=36`.
@@ -254,23 +257,35 @@ pub fn btou_saturating_radix(
     return Err(Empty)
   }
   let mut result : UInt32 = 0
+  let mut saturated = false
   let base = radix.reinterpret_as_uint()
   for i = 0; i < bytes.length(); i = i + 1 {
     let byte = bytes[i]
     let ch = Int32::unsafe_to_char(byte.to_int())
     match char_to_digit(ch, radix) {
       Some(digit) => {
+        if saturated {
+          // Keep validating every remaining byte so that an invalid digit
+          // later in the input still reports `InvalidDigit` instead of being
+          // masked by an earlier overflow.
+          continue
+        }
         let digit_val = digit.reinterpret_as_uint()
 
-        // Stop early once the next multiplication would overflow.
+        // Saturate once the next multiplication would overflow, but continue
+        // scanning the remaining bytes for invalid digits.
         if result > @uint.MAX_VALUE / base {
-          return Ok(@uint.MAX_VALUE)
+          saturated = true
+          result = @uint.MAX_VALUE
+          continue
         }
         result = result * base
 
-        // Stop early once the next addition would overflow.
+        // Saturate once the next addition would overflow.
         if result > @uint.MAX_VALUE - digit_val {
-          return Ok(@uint.MAX_VALUE)
+          saturated = true
+          result = @uint.MAX_VALUE
+          continue
         }
         result = result + digit_val
       }

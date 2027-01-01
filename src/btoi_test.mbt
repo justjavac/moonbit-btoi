@@ -558,3 +558,31 @@ test "ultimate coverage test" {
     _ => abort("Saturating should not fail")
   }
 }
+
+///|
+test "saturating overflow still reports invalid digits" {
+  match @btoi.btou_saturating(b"999999999999999999999999999999x".to_array()) {
+    Err(InvalidDigit) => ()
+    _ => abort("expected InvalidDigit for uint saturation input")
+  }
+  match
+    @btoi.btou_saturating_radix(
+      b"ffffffffffffffffffffffffffffffffz".to_array(),
+      16,
+    ) {
+    Err(InvalidDigit) => ()
+    _ => abort("expected InvalidDigit for hex saturation input")
+  }
+  match @btoi.btoi_saturating(b"999999999999999999999999999999x".to_array()) {
+    Err(InvalidDigit) => ()
+    _ => abort("expected InvalidDigit for positive saturation input")
+  }
+  match @btoi.btoi_saturating(b"-999999999999999999999999999999x".to_array()) {
+    Err(InvalidDigit) => ()
+    _ => abort("expected InvalidDigit for negative saturation input")
+  }
+  assert_eq(
+    @btoi.btoi_saturating(b"999999999999999999999999999999".to_array()),
+    Ok(@int.MAX_VALUE),
+  )
+}
